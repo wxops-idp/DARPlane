@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: "Install MyProject on a cluster with Crossplane, and create a first resource."
+description: "Install DARPlane on a cluster with Crossplane, and create a first resource."
 nav_order: 2
 ---
 
@@ -28,17 +28,17 @@ kubectl apply -f - <<EOF
 apiVersion: pkg.crossplane.io/v1
 kind: Configuration
 metadata:
-  name: myproject
+  name: darplane
 spec:
-  package: ghcr.io/my-org/myproject:$VERSION
+  package: ghcr.io/wxops-idp/darplane:$VERSION
 EOF
-kubectl wait configuration/myproject --for=condition=Healthy --timeout=10m
+kubectl wait configuration/darplane --for=condition=Healthy --timeout=10m
 ```
 
 ## Check it
 
 ```bash
-kubectl get configuration myproject   # INSTALLED True, HEALTHY True
+kubectl get configuration darplane   # INSTALLED True, HEALTHY True
 kubectl get xrd                       # one per kind, all ESTABLISHED
 ```
 
