@@ -3,7 +3,7 @@ title: Home
 layout: default
 nav_order: 1
 permalink: /
-description: "Replace with one or two sentences about the project: shown in search results and link previews."
+description: "DARPlane: the bridge between an issue in a running application and the code that fixes it, for AI agents on Kubernetes."
 ---
 
 <div class="brand-hero">
@@ -30,11 +30,10 @@ description: "Replace with one or two sentences about the project: shown in sear
 
 ## What you can do
 
-<!-- Replace the cards with the 3-6 things a reader comes for. Cards can be links (<a class="brand-card" href>). -->
 <div class="brand-cards">
   <a class="brand-card" href="{{ site.baseurl }}{% link docs/getting-started.md %}">
     <strong>Get started</strong>
-    <span>Install the project and run it for the first time in a few minutes.</span>
+    <span>What DARPlane is, how an agent goes from an issue to a fix, and how to install it.</span>
   </a>
   <a class="brand-card" href="{{ site.baseurl }}{% link docs/guides/index.md %}">
     <strong>Guides</strong>
@@ -48,6 +47,10 @@ description: "Replace with one or two sentences about the project: shown in sear
 
 ## Quick start
 
+> [!NOTE]
+>
+> DARPlane is in design and has no release yet: the commands below work from the first one.
+
 On a cluster with Crossplane v2.5 or newer, install a release (`vX.Y.Z`, from the [releases]({{ site.repo_url }}/releases)):
 
 ```bash
@@ -55,11 +58,11 @@ kubectl apply -f - <<EOF
 apiVersion: pkg.crossplane.io/v1
 kind: Configuration
 metadata:
-  name: myproject
+  name: darplane
 spec:
-  package: ghcr.io/my-org/myproject:vX.Y.Z
+  package: ghcr.io/wxops-idp/darplane:vX.Y.Z
 EOF
-kubectl wait configuration/myproject --for=condition=Healthy --timeout=10m
+kubectl wait configuration/darplane --for=condition=Healthy --timeout=10m
 ```
 
 Or build it from source on a local control plane: `make run`.

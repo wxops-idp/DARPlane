@@ -5,3 +5,4 @@ The `Status` column is what's next.
 
 | RFC | Proposal | Status |
 |---|---|---|
+| [001](001-xapp-and-xsandbox.md) | `XApp`, `XSandbox` and `XSandboxTemplate`: deploy through Argo CD, and a sandbox beside an environment | Draft |
